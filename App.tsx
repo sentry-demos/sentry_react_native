@@ -13,7 +13,7 @@ import ListApp from './src/screens/ListApp';
 import ProductDetailScreen from './src/screens/ProductDetailScreen';
 import CartScreen from './src/screens/CartScreen';
 import CheckoutScreen from './src/screens/CheckoutScreen';
-import WebStoreScreen from './src/screens/WebStoreScreen';
+import WebStoreScreen, {WEB_STORE_HOST} from './src/screens/WebStoreScreen';
 import Toast from 'react-native-toast-message';
 
 import {RootState, store} from './src/reduxApp';
@@ -41,6 +41,8 @@ Sentry.init({
   environment: SE === 'tda' ? 'production' : 'dev',
   enableLogs: true,
   sendDefaultPii: true,
+  // Connects the web store tab's WebView to the app's trace (see WebStoreScreen).
+  webViewTracing: {allowedHosts: [WEB_STORE_HOST]},
   beforeSend: (event) => {
     if (SE === 'tda') {
       event.fingerprint = ['{{ default }}', SE, packageJson.version];
