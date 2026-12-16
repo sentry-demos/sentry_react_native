@@ -5,9 +5,9 @@ import {WebView} from 'react-native-webview';
 import * as Sentry from '@sentry/react-native';
 
 // The Empower Plant React web app. Its `@sentry/react` continues a trace from the
-// `sentry-trace` / `baggage` <meta> tags that the native Sentry SDK injects into
-// pages on this host (the `webViewTracing` option in App.tsx), so the web pageload
-// (and the backend calls it makes) join this app's trace. Keep in sync with App.tsx.
+// `sentry-trace` / `baggage` <meta> tags that the Sentry SDK injects into pages on
+// this host (the `webViewTracing` option in App.tsx, applied through the Sentry Metro
+// config), so the web pageload (and the backend calls it makes) join this app's trace.
 export const WEB_STORE_HOST = 'empower-plant.com';
 
 // Open `/products` (not `/`) so the products page *is* the web pageload: only the
@@ -37,8 +37,9 @@ const buildWebStoreUrl = (): string => {
 
 const WebStoreScreen = () => {
   // A dedicated transaction spanning the WebView load, in the same trace as the
-  // WebStore navigation. The native SDK injects the navigation's trace, so the web
-  // pageload appears next to this span under the navigation. Created once per mount.
+  // WebStore navigation. The WebView injects the span active when it mounts (the
+  // navigation), so the web pageload appears next to this span under the navigation.
+  // Created once per mount.
   const [loadSpan] = React.useState(() =>
     Sentry.startInactiveSpan({
       name: 'webview/empower-plant',
@@ -48,8 +49,9 @@ const WebStoreScreen = () => {
     }),
   );
 
-  // No per-WebView wiring: the native SDK injects the trace because WEB_STORE_HOST
-  // is in the `webViewTracing` option. Must not change across re-renders.
+  // No per-WebView wiring: the Sentry Metro config resolves `react-native-webview` to a
+  // `WebView` that injects the trace for the `webViewTracing` hosts. Must not change
+  // across re-renders.
   const [uri] = React.useState(buildWebStoreUrl);
 
   const endLoadSpan = React.useCallback(

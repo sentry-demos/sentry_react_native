@@ -49,15 +49,6 @@ module.exports = {
         url: 'https://sentry.io/',
         organization: 'demo',
         project: 'mobile-react-native',
-        // Applies the Sentry Android Gradle Plugin with only its WebView instrumentation,
-        // which `webViewTracing` needs on Android. Uploads stay off, as before.
-        experimental_android: {
-          enableAndroidGradlePlugin: true,
-          enableWebViewInstrumentation: true,
-          autoUploadProguardMapping: false,
-          uploadNativeSymbols: false,
-          autoUploadNativeSymbols: false,
-        },
       },
     ],
   ],
